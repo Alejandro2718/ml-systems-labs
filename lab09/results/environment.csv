@@ -1,0 +1,23 @@
+setting,value
+cpu,AMD Ryzen 9 7945HX with Radeon Graphics
+cores,16
+logical,32
+base_mhz,2501
+l2_kb,16384
+l3_kb,65536
+battery_status,2
+battery_percent,78
+memory_modules,2
+memory_gb,32
+memory_mts,4800
+power_source,AC
+power_plan,Silent
+background_cpu_percent_5s,5.1
+background_load_ok,True
+processes,364
+os,Windows-10-10.0.26300-SP0
+python,3.11.8
+torch,2.3.1+cpu
+torch_threads,4
+torch_parallel,OpenMP 2019
+mkldnn,True

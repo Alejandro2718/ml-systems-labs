@@ -1,0 +1,2 @@
+cores,flop_per_cycle_per_core,base_ghz,boost_ghz,peak_gflops_base,peak_gflops_boost,memory_channels,memory_mts,peak_bandwidth_gbs,ridge_flop_per_byte,threads
+16,32,2.5,5.4,1280.0,2764.8,2,4800,76.8,16.666666666666668,16

@@ -32,6 +32,7 @@ Reports:
 - [Lab 6](lab06/report.md)
 - [Lab 7](lab07/report.md)
 - [Lab 8](lab08/report.md)
+- [Lab 9](lab09/report.md)
 - [Project](project/README.md)
 
 Lab 3 includes MLP, CNN and attention comparisons on Fashion-MNIST,
@@ -51,3 +52,7 @@ measurements, knowledge distillation and an efficiency summary.
 
 Lab 8 includes manual and PyTorch INT8 quantization, calibration studies,
 ONNX export, deployment recommendations and the project milestone.
+
+Lab 9 includes a benchmark protocol, latency percentiles and cold start,
+batch and thread scaling, a roofline study, energy and carbon estimates
+and a PyTorch against ONNX Runtime comparison.

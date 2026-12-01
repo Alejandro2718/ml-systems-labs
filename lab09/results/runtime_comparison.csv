@@ -1,0 +1,2 @@
+metric,runs_per_runtime,pytorch_median,onnxruntime_median,difference_pytorch_minus_onnxruntime,speed_ratio,bootstrap_ci95_low,bootstrap_ci95_high,pytorch_run_range,onnxruntime_run_range,pytorch_run_cv,onnxruntime_run_cv,ranges_overlap,mann_whitney_p,exceeds_run_to_run_variation
+per-process p50 latency (ms),10,0.36072499999999996,0.05185,0.30887499999999996,6.95708775313404,0.2906,0.316125,0.3351-0.3886,0.0514-0.0532,0.043508581959134776,0.009754370812449478,False,0.00018267179110955002,True

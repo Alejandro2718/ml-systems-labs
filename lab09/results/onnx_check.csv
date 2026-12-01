@@ -1,0 +1,2 @@
+opset,onnxruntime,onnx_bytes,test_images,max_abs_logit_difference,tolerance,within_tolerance,prediction_agreement,pytorch_test_accuracy,onnx_test_accuracy
+17,1.18.0,83140,10000,1.33514404296875e-05,0.0001,True,1.0,0.8927000164985657,0.8927000164985657

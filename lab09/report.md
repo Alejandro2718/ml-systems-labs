@@ -26,7 +26,7 @@ The model is the Lab 3 CNN (Conv 1→16, pool, Conv 16→32, pool, Linear 1568�
 
 There were three deviations from the protocol:
 1. **Power plan.** The active Windows power plan was the vendor's **Silent** profile, which limits CPU power. I recorded it rather than change a system setting. All absolute numbers are for this power mode and are lower than a performance mode would give.
-2. **Within-process latency variation.** Batch-1 latency measured inside one long process changed between moments: 0.26 ms in the batch study and 0.43–0.54 ms in the thread study, both with 4 threads. Clock speed changes under the power limit are the likely cause. For this reason, the main latency claim relies on the fresh-process repetitions, and the scaling results are read as relative values.
+2. **Within-process latency variation.** Batch-1 latency measured inside one long process changed between moments: 0.26 ms in the batch study, and round medians between 0.32 and 0.54 ms in the thread study, both with 4 threads. Clock speed changes under the power limit are the likely cause. For this reason, the main latency claim relies on the fresh-process repetitions, and the scaling results are read as relative values.
 3. **Energy repetitions.** I executed the energy measurement three times while adding the GPU columns to the output. The training energy totals were 4.89, 4.57 and 4.88 kJ, so the estimate itself varies by about 7%. The table shows the final execution.
 
 ## 3. Results
@@ -120,9 +120,9 @@ Details: [roofline.csv](results/roofline.csv).
 | Training, 5 epochs (275,000 sample passes) | 65.7 s | 4,883 J (1.36 Wh) | 3,558 J | 12.9 mJ per training sample | 0.86 g |
 | Inference, 10,000 images at batch 1 | 2.3 s | 245 J | 124 J | 12.4 mJ per image | 0.043 g |
 
-The trained model reached 89.27% test accuracy, the same as Lab 3. Details: [energy_carbon.csv](results/energy_carbon.csv).
+The newly trained model reached 89.27% test accuracy, exactly the Lab 3 result, because training is deterministic with the same seed, data order and recipe. Details: [energy_carbon.csv](results/energy_carbon.csv).
 
-Using the CPU + RAM estimate, one training run costs as much energy as about **288,000 single-image inferences** (200,000 using CodeCarbon's total). A deployed model that serves more than a few hundred thousand requests therefore spends more energy on inference than on training. This is the training-versus-inference point of Chapter 18.3.4. Per sample, a batch-1 inference cost about as much as a training sample. Training runs at batch 128 and makes good use of the CPU, while single-image inference wastes most of its time on overhead.
+Using the CPU + RAM estimate (3,558 J ÷ 12.4 mJ), one training run costs as much energy as about **288,000 single-image inferences** (200,000 using CodeCarbon's total). A deployed model that serves more than a few hundred thousand requests therefore spends more energy on inference than on training. This is the training-versus-inference point of Chapter 18.3.4. Per sample, a batch-1 inference cost about as much as a training sample. Training runs at batch 128 and makes good use of the CPU, while single-image inference wastes most of its time on overhead.
 
 These numbers are estimates:
 - **CPU power.** CodeCarbon cannot read power sensors for this AMD CPU on Windows, so it assumes a constant 42.5 W for the CPU. The CPU energy is therefore just 42.5 W × time; it cannot show that a busier CPU uses more power.

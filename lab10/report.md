@@ -66,6 +66,15 @@ Every request is appended to `logs/requests.jsonl` with time, HTTP status, SHA-2
 
 ## 3. Results
 
+### Continuous integration
+
+| Run | Branch | Change | Lab 10 job | Project job | Result |
+| --- | --- | --- | --- | --- | --- |
+| [48110734872](https://github.com/Alejandro2718/ml-systems-labs/actions/runs/48110734872) | `main` | this lab as submitted | passed | passed | **success** |
+| [48110780802](https://github.com/Alejandro2718/ml-systems-labs/actions/runs/48110780802) | `lab10-failing-ci` | Lab 8 baseline in the metadata raised to 96.13%, so the threshold becomes 94.13% | failed | passed | **failure** |
+
+The failing run is deliberate. It pretends that the reference model was 3 points better than the served one, which is the situation of a regressed model being pushed. Only `test_accuracy_on_fixed_1000_images` failed (93.20% < 94.13%); the other 34 tests passed, and the failed job blocks the commit from looking green. The branch was kept so the run stays visible. Details: [ci_runs.csv](results/ci_runs.csv).
+
 ### Load test
 
 | Users | Requests | Failures | Requests/s | p50 | p95 | p99 | Server-side p50 |

@@ -1,0 +1,3 @@
+run_id,branch,commit,purpose,lab10_service,project_service,conclusion,url
+48110734872,main,637d6e6,Lab 10 submission,success,success,success,https://github.com/Alejandro2718/ml-systems-labs/actions/runs/48110734872
+48110780802,lab10-failing-ci,6a097c5,Regression baseline raised to 0.9613 (threshold 0.9413),failure,success,failure,https://github.com/Alejandro2718/ml-systems-labs/actions/runs/48110780802

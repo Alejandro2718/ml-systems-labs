@@ -32,8 +32,8 @@
       "Ankle boot"
     ]
   },
-  "lab08_test_accuracy": 0.9313,
-  "regression_threshold": 0.9113,
+  "lab08_test_accuracy": 0.9613,
+  "regression_threshold": 0.9413,
   "regression_images": 1000,
   "regression_accuracy": 0.932,
   "threads": 4

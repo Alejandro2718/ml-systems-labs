@@ -1,0 +1,6 @@
+{"date": "2026-12-01", "retrain": false, "drift_streak": 0, "accuracy_drop": 0.02200000000000002, "reason": "policy conditions not met"}
+{"date": "2026-12-02", "retrain": false, "drift_streak": 0, "accuracy_drop": -0.0030000000000000027, "reason": "policy conditions not met"}
+{"date": "2026-12-03", "retrain": false, "drift_streak": 1, "accuracy_drop": -0.007999999999999896, "reason": "policy conditions not met"}
+{"date": "2026-12-04", "retrain": false, "drift_streak": 2, "accuracy_drop": 0.007000000000000006, "reason": "policy conditions not met"}
+{"date": "2026-12-05", "retrain": true, "drift_streak": 3, "accuracy_drop": -0.02299999999999991, "reason": "drift alert on 3 consecutive days"}
+{"date": "2026-12-06", "retrain": true, "drift_streak": 4, "accuracy_drop": 0.14200000000000002, "reason": "drift alert on 4 consecutive days; accuracy dropped by 0.142 (> 0.05)"}

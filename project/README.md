@@ -20,6 +20,18 @@ The milestone contains the data pipeline, the trained FP32 baseline and [metrics
 
 The FP32 MLP meets all three proposed targets on this split. The next step is dynamic INT8 quantization of its linear layers and the comparison against the 0.01 F1-loss limit.
 
+## Lab 10 milestone: deployed prototype
+
+[service.py](src/service.py) serves the FP32 MLP with FastAPI. It loads the vectorizer, model and threshold once at start-up, `POST /predict` takes `{"text": "..."}` and returns the label and spam probability, and `GET /health` reports the model state. Empty text, text longer than 1,000 characters and malformed requests return HTTP 400. Every request is logged to `data/project/requests.jsonl` with a SHA-256 hash of the text instead of the message itself. [model.py](src/model.py) holds the network definition and artifact loading used by both training and serving.
+
+[test_service.py](tests/test_service.py) checks known spam and ham messages, the 400 errors, the single model load and the log content. The tests run on every push in the repository's GitHub Actions workflow. To start the service from the repository root:
+
+```
+.\.venv\Scripts\python.exe -m pip install -r project
+equirements-service.txt
+.\.venv\Scripts\python.exe -m uvicorn service:app --app-dir project\src --port 8001
+```
+
 ## Running
 
 The project uses the Lab 6 environment because it needs MLflow. From the repository root:

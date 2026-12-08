@@ -33,6 +33,7 @@ Reports:
 - [Lab 7](lab07/report.md)
 - [Lab 8](lab08/report.md)
 - [Lab 9](lab09/report.md)
+- [Lab 10](lab10/report.md)
 - [Project](project/README.md)
 
 Lab 3 includes MLP, CNN and attention comparisons on Fashion-MNIST,
@@ -56,3 +57,7 @@ ONNX export, deployment recommendations and the project milestone.
 Lab 9 includes a benchmark protocol, latency percentiles and cold start,
 batch and thread scaling, a roofline study, energy and carbon estimates
 and a PyTorch against ONNX Runtime comparison.
+
+Lab 10 includes a FastAPI model service, pytest unit, API and regression
+tests, GitHub Actions CI, a Locust load test, request logging, drift
+detection with a retraining policy and a technical debt analysis.

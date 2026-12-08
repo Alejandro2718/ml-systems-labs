@@ -1,0 +1,8 @@
+stage,description,calls,p50_ms,p95_ms,p99_ms
+model_only,"ONNX Runtime forward pass, batch 1",100,0.23415,0.27047,0.32979100000000017
+parse_and_validate,"JSON parsing, pydantic schema and range validation",100,0.1947,0.21301,0.2217410000000002
+log_write,Append one JSON line to the request log,100,0.49060000000000004,0.6596,0.7317310000000007
+health_request,GET /health through TestClient: framework floor,100,1.7686,2.182195,2.3231300000000004
+in_process_request,"Complete /predict request through TestClient, no network",100,4.1087,4.78289,5.285598
+lab09_pytorch,"Lab 9 Lab 3 CNN, 10 fresh processes",1000,0.359,0.5065349999999998,0.737012
+lab09_onnxruntime,"Lab 9 Lab 3 CNN, 10 fresh processes",1000,0.0521,0.0608,0.07000100000000001

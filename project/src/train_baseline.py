@@ -17,9 +17,7 @@ from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precisio
 from torch import nn
 
 from data_pipeline import DATA, RESULTS, load_config, run
-
-MODEL_FILES = ['vectorizer.joblib', 'model_fp32.pt', 'metadata.json']
-
+from model import MODEL_FILES, load_artifacts, make_network
 
 def setup(config):
     seed = config['seed']
@@ -36,10 +34,6 @@ def make_vectorizer(config):
     values = dict(config['vectorizer'])
     values['ngram_range'] = tuple(values['ngram_range'])
     return TfidfVectorizer(dtype=np.float32, **values)
-
-
-def make_network(inputs, hidden):
-    return nn.Sequential(nn.Linear(inputs, hidden), nn.ReLU(), nn.Linear(hidden, 1))
 
 
 def scores(labels, probabilities, threshold):
@@ -96,14 +90,6 @@ def pipeline_latency(texts, predict, warmups):
         measured.append((perf_counter_ns() - start) / 1e6)
     return dict(median_ms=median(measured), p95_ms=float(np.percentile(measured, 95)),
                 max_ms=max(measured), messages=len(measured))
-
-
-def load_artifacts():
-    vectorizer = joblib.load(RESULTS / 'vectorizer.joblib')
-    metadata = json.loads((RESULTS / 'metadata.json').read_text(encoding='utf-8'))
-    model = make_network(metadata['input_features'], metadata['hidden'])
-    model.load_state_dict(torch.load(RESULTS / 'model_fp32.pt', weights_only=True))
-    return vectorizer, model.eval(), metadata
 
 
 def main():

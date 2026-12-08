@@ -1,0 +1,40 @@
+{
+  "model_version": "fashion-cnn-filters50-onnx-v1",
+  "source_checkpoint": "data/lab07/filters_50.pth",
+  "source_lab": "Lab 7 and Lab 8",
+  "runtime": "onnxruntime",
+  "opset": 17,
+  "onnx_sha256": "aedb3b7c7dca936f2e47a191d8417ec151869870e4ac9386536a557aea40d2bb",
+  "input_schema": {
+    "shape": [
+      28,
+      28
+    ],
+    "dtype": "float32",
+    "normalization": "(pixel / 255 - mean) / std",
+    "mean": 0.286,
+    "std": 0.353,
+    "min": -0.8101983002832861,
+    "max": 2.0226628895184136
+  },
+  "output_schema": {
+    "probabilities": 10,
+    "classes": [
+      "T-shirt/top",
+      "Trouser",
+      "Pullover",
+      "Dress",
+      "Coat",
+      "Sandal",
+      "Shirt",
+      "Sneaker",
+      "Bag",
+      "Ankle boot"
+    ]
+  },
+  "lab08_test_accuracy": 0.9313,
+  "regression_threshold": 0.9113,
+  "regression_images": 1000,
+  "regression_accuracy": 0.932,
+  "threads": 4
+}

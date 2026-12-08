@@ -1,0 +1,6 @@
+{"date": "2026-12-03", "type": "drift", "severity": "warning", "message": "input drift detected: KS p=5.41e-17 < 0.01; PSI=1.669 > 0.2"}
+{"date": "2026-12-04", "type": "drift", "severity": "warning", "message": "input drift detected: KS p=1.18e-16 < 0.01; PSI=3.674 > 0.2"}
+{"date": "2026-12-05", "type": "drift", "severity": "warning", "message": "input drift detected: KS p=1.93e-16 < 0.01; PSI=1.698 > 0.2"}
+{"date": "2026-12-05", "type": "retraining_trigger", "severity": "critical", "message": "retraining triggered: drift alert on 3 consecutive days"}
+{"date": "2026-12-06", "type": "drift", "severity": "warning", "message": "input drift detected: KS p=4.50e-119 < 0.01; PSI=8.622 > 0.2"}
+{"date": "2026-12-06", "type": "retraining_trigger", "severity": "critical", "message": "retraining triggered: drift alert on 4 consecutive days; accuracy dropped by 0.142 (> 0.05)"}

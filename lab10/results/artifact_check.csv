@@ -1,0 +1,2 @@
+model_version,source,onnx_bytes,lab08_test_accuracy,regression_threshold,regression_accuracy,max_preprocessing_difference,max_logit_difference,reference_images,regression_set_bytes,reference_bytes
+fashion-cnn-filters50-onnx-v1,filters_50,1907571,0.9313,0.9113,0.932,0.0,5.7220458984375e-06,55000,452412,391199

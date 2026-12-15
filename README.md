@@ -34,6 +34,7 @@ Reports:
 - [Lab 8](lab08/report.md)
 - [Lab 9](lab09/report.md)
 - [Lab 10](lab10/report.md)
+- [Lab 11](lab11/report.md)
 - [Project](project/README.md)
 
 Lab 3 includes MLP, CNN and attention comparisons on Fashion-MNIST,
@@ -61,3 +62,7 @@ and a PyTorch against ONNX Runtime comparison.
 Lab 10 includes a FastAPI model service, pytest unit, API and regression
 tests, GitHub Actions CI, a Locust load test, request logging, drift
 detection with a retraining policy and a technical debt analysis.
+
+Lab 11 includes corruption and FGSM robustness curves, adversarial training,
+a fairness study on Adult with two mitigations, a model card, project
+hardening against obfuscated spam and a bit-flip study.

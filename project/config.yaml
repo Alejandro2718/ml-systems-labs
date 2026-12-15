@@ -40,3 +40,13 @@ targets:
   quantization_f1_loss: 0.01
 tracking:
   experiment: Project-SMS-Spam
+hardening:
+  char_vectorizer:
+    ngram_range: [2, 5]
+    max_features: 5000
+    min_df: 2
+  augmentation:
+    typos: 0.05
+    leetspeak: 0.25
+  held_out_corruption: spacing
+  max_clean_f1_loss: 0.01

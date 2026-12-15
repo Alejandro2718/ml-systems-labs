@@ -10,6 +10,7 @@ from service import MAX_CHARACTERS, create_app
 
 SPAM = 'WINNER!! You have won a 1000 cash prize. Call 09061701461 now to claim, T&C apply'
 HAM = 'Are we still meeting for lunch tomorrow at the usual place?'
+OBFUSCATED_SPAM = 'Pl3453 C4LL 08712402779 1mm3d1473ly 45 7h3r3 15 4n urg3n7 m3554g3 w4171ng f0r y0u'
 
 
 @pytest.fixture()
@@ -24,10 +25,11 @@ def test_health_reports_loaded_model(client):
     body = client.get('/health').json()
     assert body['status'] == 'ok'
     assert body['model_loaded'] is True
-    assert body['threshold'] == 0.64
+    assert body['model_version'].endswith('-v2')
+    assert body['threshold'] == 0.28
 
 
-@pytest.mark.parametrize('text, label', [(SPAM, 'spam'), (HAM, 'ham')])
+@pytest.mark.parametrize('text, label', [(SPAM, 'spam'), (HAM, 'ham'), (OBFUSCATED_SPAM, 'spam')])
 def test_predict_known_messages(client, text, label):
     response = client.post('/predict', json={'text': text})
     assert response.status_code == 200

@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict
 from model import RESULTS, load_artifacts
 
 MAX_CHARACTERS = 1000
-MODEL_VERSION = 'sms-spam-tfidf-mlp-fp32-v1'
+MODEL_VERSION = 'sms-spam-tfidf-char-mlp-fp32-v2'
 REQUEST_LOG = Path(os.environ.get('PROJECT_REQUEST_LOG',
                                   Path(__file__).resolve().parents[2] / 'data' / 'project' / 'requests.jsonl'))
 
@@ -26,7 +26,7 @@ class PredictRequest(BaseModel):
     text: str
 
 
-def create_app(results=RESULTS, log_path=REQUEST_LOG):
+def create_app(results=RESULTS / 'hardened', log_path=REQUEST_LOG):
     lock = threading.Lock()
     log_path = Path(log_path)
 

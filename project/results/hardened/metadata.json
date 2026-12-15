@@ -1,0 +1,12 @@
+{
+  "labels": [
+    "ham",
+    "spam"
+  ],
+  "positive_label": "spam",
+  "threshold": 0.28,
+  "input_features": 10000,
+  "hidden": 32,
+  "variant": "word_char_augmented",
+  "vectorizer": "TF-IDF words (1-2) and character n-grams (2-5), fitted on augmented training text"
+}
